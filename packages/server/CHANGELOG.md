@@ -1,5 +1,11 @@
 # @better-upload/server
 
+## 3.0.21
+
+### Patch Changes
+
+- [`ed2aeba`](https://github.com/Nic13Gamer/better-upload/commit/ed2aebada83219f128e43d21c20bc2da5b6e2b42) Thanks [@Nic13Gamer](https://github.com/Nic13Gamer)! - Fix helpers S3 XML body being sent without escaping input
+
 ## 3.0.20
 
 ### Patch Changes
