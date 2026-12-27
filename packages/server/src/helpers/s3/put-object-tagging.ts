@@ -1,6 +1,7 @@
 import type { Client } from '@/types/clients';
 import type { Tagging } from '@/types/s3';
 import { getBodyContentLength, throwS3Error } from '@/utils/s3';
+import { cleanXml } from '@/utils/xml';
 
 /**
  * Put tags on an object in an S3 bucket.
@@ -35,8 +36,8 @@ export async function putObjectTagging(
     ${Object.entries(params.tagging)
       .map(
         ([key, value]) => `<Tag>
-      <Key>${key}</Key>
-      <Value>${value}</Value>
+      <Key>${cleanXml(key)}</Key>
+      <Value>${cleanXml(value)}</Value>
     </Tag>`
       )
       .join('')}

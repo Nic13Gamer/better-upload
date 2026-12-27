@@ -1,6 +1,6 @@
 import type { Client } from '@/types/clients';
 import { getBodyContentLength, throwS3Error } from '@/utils/s3';
-import { parseXml } from '@/utils/xml';
+import { cleanXml, parseXml } from '@/utils/xml';
 
 /**
  * Delete multiple objects from an S3 bucket.
@@ -43,9 +43,9 @@ export async function deleteObjects(
   ${params.objects
     .map(
       (obj) => `<Object>
-    <Key>${obj.key}</Key>
-    ${obj.versionId ? `<VersionId>${obj.versionId}</VersionId>` : ''}
-    ${obj.eTag ? `<ETag>${obj.eTag}</ETag>` : ''}
+    <Key>${cleanXml(obj.key)}</Key>
+    ${obj.versionId ? `<VersionId>${cleanXml(obj.versionId)}</VersionId>` : ''}
+    ${obj.eTag ? `<ETag>${cleanXml(obj.eTag)}</ETag>` : ''}
   </Object>`
     )
     .join('')}

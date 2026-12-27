@@ -1,6 +1,6 @@
 import type { Client } from '@/types/clients';
 import { getBodyContentLength, throwS3Error } from '@/utils/s3';
-import { parseXml } from '@/utils/xml';
+import { cleanXml, parseXml } from '@/utils/xml';
 
 /**
  * Complete a multipart upload in an S3 bucket.
@@ -27,8 +27,8 @@ export async function completeMultipartUpload(
     .sort((a, b) => a.partNumber - b.partNumber)
     .map(
       (part) => `<Part>
-    <PartNumber>${part.partNumber}</PartNumber>
-    <ETag>${part.eTag}</ETag>
+    <PartNumber>${cleanXml(part.partNumber)}</PartNumber>
+    <ETag>${cleanXml(part.eTag)}</ETag>
   </Part>`
     )
     .join('')}

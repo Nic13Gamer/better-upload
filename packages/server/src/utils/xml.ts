@@ -14,3 +14,17 @@ export function parseXml<T = Record<string, any>>(
   });
   return parser.parse(xml) as T;
 }
+
+const XML_ESCAPE: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&apos;',
+};
+
+export function cleanXml(value: string | number): string {
+  return String(value)
+    .replace(/\x00/g, '')
+    .replace(/[&<>"']/g, (c) => XML_ESCAPE[c]!);
+}
