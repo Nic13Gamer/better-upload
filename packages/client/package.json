@@ -30,10 +30,10 @@
     "react": "*"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
     "@repo/shared": "workspace:*",
-    "@types/react": "^19.2.14",
-    "react": "^19.2.6",
+    "@repo/tsconfig": "workspace:*",
+    "@types/react": "^19.2.18",
+    "react": "^19.2.8",
     "tsdown": "^0.22.0",
     "typescript": "^6.0.3"
   },

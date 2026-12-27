@@ -41,12 +41,12 @@
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",
-    "fast-xml-parser": "^5.7.2",
-    "zod": "^4.3.6"
+    "fast-xml-parser": "^5.12.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
     "@repo/shared": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
     "@types/node": "^24",
     "tsdown": "^0.22.0",
     "typescript": "^6.0.3",
