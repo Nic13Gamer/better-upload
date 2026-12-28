@@ -1,5 +1,11 @@
 # @better-upload/server
 
+## 3.0.22
+
+### Patch Changes
+
+- [`46a071e`](https://github.com/Nic13Gamer/better-upload/commit/46a071e209c7a458aeea72e005096c60a4b45851) Thanks [@Nic13Gamer](https://github.com/Nic13Gamer)! - Fix upload to non-existent route
+
 ## 3.0.21
 
 ### Patch Changes
