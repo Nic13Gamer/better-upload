@@ -48,7 +48,7 @@ export async function handleRequest(req: Request, router: Router) {
     );
   }
 
-  if (!(parsed.data.route in router.routes)) {
+  if (!Object.hasOwn(router.routes, parsed.data.route)) {
     return Response.json(
       {
         error: {
