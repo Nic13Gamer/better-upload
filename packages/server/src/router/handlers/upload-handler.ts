@@ -24,7 +24,7 @@ export async function handleUploadRequest({
   router: Router;
   uploadData: ClientRequestSchema['upload'];
 }) {
-  if (!(uploadData.route in router.routes)) {
+  if (!Object.hasOwn(router.routes, uploadData.route)) {
     return Response.json(
       {
         error: {
