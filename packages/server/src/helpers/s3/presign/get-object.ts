@@ -1,5 +1,5 @@
 import type { Client } from '@/types/clients';
-import { baseSignedUrl } from '@/utils/s3';
+import { baseSignedUrl, encodeS3Key } from '@/utils/s3';
 
 /**
  * Generate a pre-signed URL to get (download) an object from an S3 bucket.
@@ -39,7 +39,7 @@ export async function presignGetObject(
   }
 
   const url = baseSignedUrl(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}`,
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`,
     {
       expiresIn: params.expiresIn ?? 900,
     }

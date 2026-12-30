@@ -1,6 +1,6 @@
 import type { Client } from '@/types/clients';
 import type { GetObjectBlobResult, GetObjectStreamResult } from '@/types/s3';
-import { parseHeadObjectHeaders, throwS3Error } from '@/utils/s3';
+import { encodeS3Key, parseHeadObjectHeaders, throwS3Error } from '@/utils/s3';
 
 type GetObjectParams = {
   bucket: string;
@@ -28,7 +28,9 @@ async function fetchObject(client: Client, params: GetObjectParams) {
     throw new Error('The object key cannot be empty.');
   }
 
-  const url = new URL(`${client.buildBucketUrl(params.bucket)}/${params.key}`);
+  const url = new URL(
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`
+  );
 
   if (params.versionId) {
     url.searchParams.set('versionId', params.versionId);

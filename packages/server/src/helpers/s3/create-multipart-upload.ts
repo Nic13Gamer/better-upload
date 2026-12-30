@@ -5,7 +5,7 @@ import type {
   StorageClass,
   Tagging,
 } from '@/types/s3';
-import { encodeTagging, throwS3Error } from '@/utils/s3';
+import { encodeS3Key, encodeTagging, throwS3Error } from '@/utils/s3';
 import { parseXml } from '@/utils/xml';
 
 /**
@@ -30,7 +30,7 @@ export async function createMultipartUpload(
 
   const res = await throwS3Error(
     client.s3.fetch(
-      `${client.buildBucketUrl(params.bucket)}/${params.key}?uploads`,
+      `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}?uploads`,
       {
         method: 'POST',
         headers: {

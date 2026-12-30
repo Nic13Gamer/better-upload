@@ -9,6 +9,17 @@ import type {
 } from '@/types/s3';
 import { parseXml } from './xml';
 
+export function encodeS3Key(key: string) {
+  if (!key.trim()) throw new Error('S3 key cannot be empty.');
+
+  const segments = key.split('/');
+  if (segments.some((segment) => segment === '.' || segment === '..')) {
+    throw new Error('S3 key cannot contain "." or ".." path segments.');
+  }
+
+  return segments.map(encodeURIComponent).join('/');
+}
+
 export const baseSignedUrl = (base: string, params: { expiresIn: number }) => {
   const url = new URL(base);
   url.searchParams.set('X-Amz-Expires', params.expiresIn.toString());
@@ -64,7 +75,7 @@ export async function signPutObject(
   }
 ) {
   const url = baseSignedUrl(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}`,
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`,
     {
       expiresIn: params.expiresIn,
     }
@@ -114,7 +125,7 @@ export async function createMultipartUpload(
 ) {
   const res = await throwS3Error(
     client.s3.fetch(
-      `${client.buildBucketUrl(params.bucket)}/${params.key}?uploads`,
+      `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}?uploads`,
       {
         method: 'POST',
         headers: {
@@ -162,7 +173,7 @@ export async function signUploadPart(
   }
 ) {
   const url = baseSignedUrl(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}`,
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`,
     {
       expiresIn: params.expiresIn,
     }
@@ -191,7 +202,7 @@ export async function signCompleteMultipartUpload(
   }
 ) {
   const url = baseSignedUrl(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}`,
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`,
     {
       expiresIn: params.expiresIn,
     }
@@ -216,7 +227,7 @@ export async function signAbortMultipartUpload(
   }
 ) {
   const url = baseSignedUrl(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}`,
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}`,
     {
       expiresIn: params.expiresIn,
     }

@@ -1,5 +1,5 @@
 import type { Client } from '@/types/clients';
-import { getBodyContentLength, throwS3Error } from '@/utils/s3';
+import { encodeS3Key, getBodyContentLength, throwS3Error } from '@/utils/s3';
 import { cleanXml, parseXml } from '@/utils/xml';
 
 /**
@@ -53,16 +53,19 @@ export async function deleteObjects(
 </Delete>`;
 
   const res = await throwS3Error(
-    client.s3.fetch(`${client.buildBucketUrl(params.bucket)}/?delete`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/xml',
-        'content-length': getBodyContentLength(body)!.toString(),
-        'x-amz-checksum-sha256': await sha256(body),
-      },
-      body,
-      aws: { signQuery: true, allHeaders: true },
-    })
+    client.s3.fetch(
+      `${client.buildBucketUrl(encodeS3Key(params.bucket))}/?delete`,
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/xml',
+          'content-length': getBodyContentLength(body)!.toString(),
+          'x-amz-checksum-sha256': await sha256(body),
+        },
+        body,
+        aws: { signQuery: true, allHeaders: true },
+      }
+    )
   );
 
   const parsed = parseXml<{

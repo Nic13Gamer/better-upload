@@ -1,6 +1,6 @@
 import type { Client } from '@/types/clients';
 import type { StorageClass } from '@/types/s3';
-import { throwS3Error } from '@/utils/s3';
+import { encodeS3Key, throwS3Error } from '@/utils/s3';
 import { parseXml } from '@/utils/xml';
 
 /**
@@ -19,7 +19,7 @@ export async function listObjectsV2(
     startAfter?: string;
   }
 ) {
-  const url = new URL(client.buildBucketUrl(params.bucket));
+  const url = new URL(client.buildBucketUrl(encodeS3Key(params.bucket)));
   url.searchParams.set('list-type', '2');
 
   if (params.continuationToken) {

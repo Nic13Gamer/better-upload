@@ -1,6 +1,6 @@
 import type { Client } from '@/types/clients';
 import type { Tagging } from '@/types/s3';
-import { getBodyContentLength, throwS3Error } from '@/utils/s3';
+import { encodeS3Key, getBodyContentLength, throwS3Error } from '@/utils/s3';
 import { cleanXml } from '@/utils/xml';
 
 /**
@@ -24,7 +24,7 @@ export async function putObjectTagging(
   }
 
   const url = new URL(
-    `${client.buildBucketUrl(params.bucket)}/${params.key}?tagging`
+    `${client.buildBucketUrl(encodeS3Key(params.bucket))}/${encodeS3Key(params.key)}?tagging`
   );
 
   if (params.versionId) {
