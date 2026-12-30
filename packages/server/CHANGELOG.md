@@ -1,5 +1,11 @@
 # @better-upload/server
 
+## 3.0.23
+
+### Patch Changes
+
+- [`f2b89db`](https://github.com/Nic13Gamer/better-upload/commit/f2b89dbf0536cfd0ab613bcab9e792bdb8d422a4) Thanks [@Nic13Gamer](https://github.com/Nic13Gamer)! - Encode S3 object keys and bucket names
+
 ## 3.0.22
 
 ### Patch Changes
