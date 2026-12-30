@@ -1,6 +1,6 @@
 import type { ObjectHeaders } from '@/types/s3';
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey, parseObjectHeaders } from '@/utils/s3';
+import { encodeS3Key, parseObjectHeaders } from '@/utils/s3';
 
 type GetObjectParams = {
   bucket: string;
@@ -26,7 +26,7 @@ type GetObjectParams = {
 const sharedOpts = {
   method: 'GET',
   url: (params: GetObjectParams) => ({
-    url: `/${encodeObjectKey(params.key)}`,
+    url: `/${encodeS3Key(params.key)}`,
     searchParams: {
       versionId: params.versionId,
     },

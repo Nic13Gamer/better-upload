@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey, encodeTagging } from '@/utils/s3';
+import { encodeS3Key, encodeTagging } from '@/utils/s3';
 import type {
   ObjectAcl,
   ObjectMetadata,
@@ -23,7 +23,7 @@ const helper = defineHelper<
 >({
   method: 'PUT',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}`,
+    url: `/${encodeS3Key(params.key)}`,
   }),
   headers: (params) => ({
     'content-type': params.contentType,

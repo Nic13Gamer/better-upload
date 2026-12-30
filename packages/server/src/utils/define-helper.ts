@@ -1,5 +1,10 @@
 import type { Client } from '@/types/router/internal';
-import { getBodyContentLength, sha256, throwS3Error } from '@/utils/s3';
+import {
+  encodeS3Key,
+  getBodyContentLength,
+  sha256,
+  throwS3Error,
+} from '@/utils/s3';
 import { SafeXml } from './xml';
 
 export function defineHelper<
@@ -24,7 +29,9 @@ export function defineHelper<
 }) {
   const buildUrl = (client: Client, params: P) => {
     const spec = opts.url(params);
-    const url = new URL(`${client.buildBucketUrl(params.bucket)}${spec.url}`);
+    const url = new URL(
+      `${client.buildBucketUrl(encodeS3Key(params.bucket))}${spec.url}`
+    );
 
     if (spec.searchParams) {
       for (const [key, value] of Object.entries(spec.searchParams)) {

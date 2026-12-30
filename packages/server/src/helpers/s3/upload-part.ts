@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 
 const helper = defineHelper<
   {
@@ -14,7 +14,7 @@ const helper = defineHelper<
 >({
   method: 'PUT',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}`,
+    url: `/${encodeS3Key(params.key)}`,
     searchParams: {
       partNumber: params.partNumber,
       uploadId: params.uploadId,

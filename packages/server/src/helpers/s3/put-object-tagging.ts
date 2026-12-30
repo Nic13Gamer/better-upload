@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 import { xml } from '@/utils/xml';
 import type { Tagging } from '@repo/shared/types/s3';
 
@@ -15,7 +15,7 @@ const helper = defineHelper<{
 }>({
   method: 'PUT',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}?tagging`,
+    url: `/${encodeS3Key(params.key)}?tagging`,
     searchParams: {
       versionId: params.versionId,
     },

@@ -1,6 +1,6 @@
 import type { Client } from '@/types/router/internal';
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey, encodeTagging } from '@/utils/s3';
+import { encodeS3Key, encodeTagging } from '@/utils/s3';
 import type { Tagging } from '@repo/shared/types/s3';
 
 type CopyObjectParams = {
@@ -22,10 +22,10 @@ type CopyObjectParams = {
 const helper = defineHelper<CopyObjectParams & { bucket: string }>({
   method: 'PUT',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.destination.key)}`,
+    url: `/${encodeS3Key(params.destination.key)}`,
   }),
   headers: (params) => ({
-    'x-amz-copy-source': `${params.source.bucket}/${encodeObjectKey(params.source.key)}`,
+    'x-amz-copy-source': `${encodeS3Key(params.source.bucket)}/${encodeS3Key(params.source.key)}`,
     'x-amz-tagging-directive': params.taggingDirective,
     'x-amz-tagging': params.tagging ? encodeTagging(params.tagging) : undefined,
   }),

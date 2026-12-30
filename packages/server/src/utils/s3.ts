@@ -3,9 +3,15 @@ import type { ObjectHeaders } from '@/types/s3';
 import type { Tagging } from '@repo/shared/types/s3';
 import { parseXml } from './xml';
 
-export function encodeObjectKey(key: string) {
-  if (!key.trim()) throw new Error('Object key cannot be empty.');
-  return key.split('/').map(encodeURIComponent).join('/');
+export function encodeS3Key(key: string) {
+  if (!key.trim()) throw new Error('S3 key cannot be empty.');
+
+  const segments = key.split('/');
+  if (segments.some((segment) => segment === '.' || segment === '..')) {
+    throw new Error('S3 key cannot contain "." or ".." path segments.');
+  }
+
+  return segments.map(encodeURIComponent).join('/');
 }
 
 export async function throwS3Error(

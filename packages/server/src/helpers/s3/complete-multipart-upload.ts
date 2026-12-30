@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 import { parseXml, xml } from '@/utils/xml';
 
 const helper = defineHelper<
@@ -9,7 +9,7 @@ const helper = defineHelper<
 >({
   method: 'POST',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}`,
+    url: `/${encodeS3Key(params.key)}`,
     searchParams: {
       uploadId: params.uploadId,
     },

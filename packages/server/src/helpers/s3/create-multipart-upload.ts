@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey, encodeTagging } from '@/utils/s3';
+import { encodeS3Key, encodeTagging } from '@/utils/s3';
 import { parseXml } from '@/utils/xml';
 import type {
   ObjectAcl,
@@ -24,7 +24,7 @@ const helper = defineHelper<
 >({
   method: 'POST',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}?uploads`,
+    url: `/${encodeS3Key(params.key)}?uploads`,
   }),
   headers: (params) => ({
     'content-type': params.contentType,

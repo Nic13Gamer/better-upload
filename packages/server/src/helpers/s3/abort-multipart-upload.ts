@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 
 const helper = defineHelper<{
   bucket: string;
@@ -8,7 +8,7 @@ const helper = defineHelper<{
 }>({
   method: 'DELETE',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}`,
+    url: `/${encodeS3Key(params.key)}`,
     searchParams: {
       uploadId: params.uploadId,
     },

@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 import { parseXml } from '@/utils/xml';
 
 const helper = defineHelper<
@@ -20,7 +20,7 @@ const helper = defineHelper<
 >({
   method: 'GET',
   url: (params) => ({
-    url: `/${encodeObjectKey(params.key)}?tagging`,
+    url: `/${encodeS3Key(params.key)}?tagging`,
     searchParams: {
       versionId: params.versionId,
     },

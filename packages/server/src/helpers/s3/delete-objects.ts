@@ -1,5 +1,5 @@
 import { defineHelper } from '@/utils/define-helper';
-import { encodeObjectKey } from '@/utils/s3';
+import { encodeS3Key } from '@/utils/s3';
 import { parseXml, xml } from '@/utils/xml';
 
 const helper = defineHelper<
@@ -52,7 +52,7 @@ const helper = defineHelper<
       return xml`<Delete>
   ${params.objects.map(
     (obj) => xml`<Object>
-    <Key>${encodeObjectKey(obj.key)}</Key>
+    <Key>${encodeS3Key(obj.key)}</Key>
     ${obj.versionId ? xml`<VersionId>${obj.versionId}</VersionId>` : ''}
     ${obj.eTag ? xml`<ETag>${obj.eTag}</ETag>` : ''}
   </Object>`
